@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- set di dadi: sei dischi come il widget singolo, due per riga (d4 d6 / d8 d10 / d12 d20) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+        <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="4dp">
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/disc_black" android:importantForAccessibility="no" />
+            <ImageView android:id="@+id/die0" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:tint="#FFFFFF" android:contentDescription="@string/toy_dice_name" />
+        </FrameLayout>
+        <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="4dp">
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/disc_black" android:importantForAccessibility="no" />
+            <ImageView android:id="@+id/die1" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:tint="#FFFFFF" android:contentDescription="@string/toy_dice_name" />
+        </FrameLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+        <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="4dp">
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/disc_black" android:importantForAccessibility="no" />
+            <ImageView android:id="@+id/die2" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:tint="#FFFFFF" android:contentDescription="@string/toy_dice_name" />
+        </FrameLayout>
+        <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="4dp">
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/disc_black" android:importantForAccessibility="no" />
+            <ImageView android:id="@+id/die3" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:tint="#FFFFFF" android:contentDescription="@string/toy_dice_name" />
+        </FrameLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="horizontal">
+        <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="4dp">
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/disc_black" android:importantForAccessibility="no" />
+            <ImageView android:id="@+id/die4" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:tint="#FFFFFF" android:contentDescription="@string/toy_dice_name" />
+        </FrameLayout>
+        <FrameLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:layout_margin="4dp">
+            <ImageView android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:src="@drawable/disc_black" android:importantForAccessibility="no" />
+            <ImageView android:id="@+id/die5" android:layout_width="match_parent" android:layout_height="match_parent" android:scaleType="fitCenter" android:tint="#FFFFFF" android:contentDescription="@string/toy_dice_name" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>

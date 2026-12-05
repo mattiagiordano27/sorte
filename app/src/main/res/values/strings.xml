@@ -9,4 +9,9 @@
     <string name="toy_dice_name">Dice</string>
     <string name="toy_dice_summary">Shake face down to roll</string>
     <string name="toy_pro_summary">Shake face down to use it</string>
+    <string name="dice_set_name">Dice set</string>
+    <string name="dice_set_summary">d4 d6 d8 d10 d12 d20: tap a die to roll it</string>
+    <string name="widget_closed_summary">Ask a yes/no question, then tap</string>
+    <string name="widget_open_summary">Tap to draw a symbol to interpret</string>
+    <string name="widget_dice_summary">Tap to roll; tap the edges to change die</string>
 </resources>

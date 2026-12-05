@@ -6,7 +6,7 @@
 <p align="center">Three tools, one small light on your phone.</p>
 
 <p align="center">
-  <a href="https://github.com/mattiagiordano27/sorte/releases/latest"><img src="https://img.shields.io/badge/Download-Sorte_0.27.1-f2f2f2?style=for-the-badge&labelColor=000000" alt="Download Sorte 0.27.1"></a>
+  <a href="https://github.com/mattiagiordano27/sorte/releases/latest"><img src="https://img.shields.io/badge/Download-Sorte_0.27.2-f2f2f2?style=for-the-badge&labelColor=000000" alt="Download Sorte 0.27.2"></a>
   <a href="https://mattiagiordano27.github.io/sorte/app/"><img src="https://img.shields.io/badge/Open_in_browser-iPhone_·_iPad_·_any_computer-f2f2f2?style=for-the-badge&labelColor=000000" alt="Open in browser"></a>
   <a href="https://mattiagiordano27.github.io/sorte/"><img src="https://img.shields.io/badge/Website-mattiagiordano27.github.io%2Fsorte-f2f2f2?style=for-the-badge&labelColor=000000" alt="Website"></a>
 </p>
@@ -52,7 +52,7 @@
 - ⏳ The “but” arrives after a breath, so you never know straight away whether an answer is clean.
 
 ### Widgets
-- ⚪ Three round widgets for your home screen. Tap to ask; tap the edges of the dice widget to change die.
+- ⚪ Three round widgets for your home screen, plus a Dice set with six dice in one. Tap to ask; tap the edges of the dice widget to change die. Add more dice widgets for a set: each new one takes the next die and remembers its own.
 
 ### Everywhere
 - 📱 A regular app on any Android 10+, in English and Italian.
@@ -80,7 +80,7 @@
 - ⏳ Il «ma» arriva dopo un respiro: non sai subito se la risposta è netta.
 
 #### Widget
-- ⚪ Tre widget tondi per la schermata Home. Tocca e chiedi; nel widget dei dadi tocca i bordi per cambiare dado.
+- ⚪ Tre widget tondi per la schermata Home, più un Set di dadi con sei dadi in uno. Tocca e chiedi; nel widget dei dadi tocca i bordi per cambiare dado. Aggiungi più widget dei dadi per farti un set: ogni nuovo prende il dado successivo e ricorda il suo.
 
 #### Ovunque
 - 📱 App per ogni Android 10+, in italiano e in inglese.
@@ -140,7 +140,7 @@ The same three tools on screen: tap the matrix or give the phone a shake. A shor
 
 ## Install
 
-1. Download **Sorte-0.27.1.apk** from [Releases](https://github.com/mattiagiordano27/sorte/releases/latest) and open it on your phone (allow installing from this source when asked).
+1. Download **Sorte-0.27.2.apk** from [Releases](https://github.com/mattiagiordano27/sorte/releases/latest) and open it on your phone (allow installing from this source when asked).
 2. **Nothing Phone (3):** open Sorte › ··· › *Add to Glyph Toys*, then pick the toys with a short press on the Glyph Button.
 3. **Phone (4a) Pro:** Settings › Glyph Interface › Flip to Glyph › Always-on Glyph Toy.
 4. **Any other Android 10+:** use the app and the three home-screen widgets.
@@ -172,4 +172,4 @@ Development tools: `tools/editor.py` (icon editor for the 25×25 matrix), `tools
 - Fonts Doto and Geist, SIL Open Font License 1.1 (`app/src/main/assets/licenze/OFL-Doto.txt`, `docs/fonts/`).
 - Glyph Matrix SDK © Nothing Technology Ltd. Independent app, not affiliated with Nothing.
 
-<p align="center"><br><img src="docs/media/icon.png" width="48" alt=""><br><sub>Sorte 0.27.1 · <a href="https://www.instagram.com/mattiogiordana/">Mattia Giordano</a></sub></p>
+<p align="center"><br><img src="docs/media/icon.png" width="48" alt=""><br><sub>Sorte 0.27.2 · <a href="https://www.instagram.com/mattiogiordana/">Mattia Giordano</a></sub></p>

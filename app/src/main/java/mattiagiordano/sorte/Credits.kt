@@ -5,7 +5,7 @@ object Credits {
     const val AUTHOR = "Mattia Giordano"
     const val YEAR = "2026"
     const val INSTAGRAM = "https://www.instagram.com/mattiogiordana/"
-    const val VERSION = "0.27.1"
+    const val VERSION = "0.27.2"
 
     fun lines(italian: Boolean): List<String> = if (italian) listOf(
         "Sorte · © $YEAR $AUTHOR. Ideazione, sviluppo, disegni, testi e suoni.",

@@ -28,6 +28,9 @@ abstract class MatrixWidget : AppWidgetProvider() {
 
     protected abstract fun idle(ctx: Context): Frame
     protected abstract fun steps(ctx: Context): List<Step>
+    /** Versioni per singolo widget: di base uguali per tutti; i dadi le usano per essere indipendenti. */
+    protected open fun idle(ctx: Context, id: Int): Frame = idle(ctx)
+    protected open fun steps(ctx: Context, id: Int): List<Step> = steps(ctx)
     private val action get() = "mattiagiordano.sorte.TAP_" + javaClass.simpleName
     protected val cycleAction get() = "mattiagiordano.sorte.CYCLE_" + javaClass.simpleName
 
@@ -38,7 +41,7 @@ abstract class MatrixWidget : AppWidgetProvider() {
     protected open fun onExtra(ctx: Context, intent: Intent, id: Int): Boolean = false
 
     override fun onUpdate(ctx: Context, mgr: AppWidgetManager, ids: IntArray) {
-        ids.forEach { push(ctx, mgr, it, idle(ctx)) }
+        ids.forEach { push(ctx, mgr, it, idle(ctx, it)) }
     }
 
     override fun onReceive(ctx: Context, intent: Intent) {
@@ -54,7 +57,7 @@ abstract class MatrixWidget : AppWidgetProvider() {
 
     private fun play(ctx: Context, id: Int) {
         val mgr = AppWidgetManager.getInstance(ctx)
-        val s = steps(ctx)
+        val s = steps(ctx, id)
         var wait = 0L
         // fotogrammi chiave: uno ogni 4, più quelli importanti; le attese lunghe (suspense del "ma") restano
         s.forEachIndexed { i, st ->
@@ -95,14 +98,49 @@ class OpenOracleWidget : MatrixWidget() {
 /**
  * Widget dei dadi: un solo cerchio grande. Zone invisibili: centro = lancia,
  * bordo destro = dado successivo, bordo sinistro = dado precedente.
+ * Ogni widget è indipendente: ha il suo dado e il suo ultimo risultato, salvati appena viene messo.
+ * Il primo widget parte dal dado scelto nell'app; ogni widget aggiunto dopo prende il dado successivo
+ * dell'ultimo aggiunto (d4, d6, d8…), così mettendone diversi ci si fa subito un set.
  */
 class DiceWidget : MatrixWidget() {
-    private fun idx(ctx: Context) = Prefs.dieIndex(ctx).coerceIn(0, DiceSet.sides.lastIndex)
-    private fun sides(ctx: Context) = DiceSet.sides[idx(ctx)]
-    override fun idle(ctx: Context) = DiceArt.idle(sides(ctx))
-    override fun steps(ctx: Context): List<Step> {
-        val s = sides(ctx); val t = DiceArt.Tumbler()
-        return List(12) { Step(55, DiceArt.tumble(s, t.next())) } + Scripts.diceSettle(s, Rng.die(s))
+    private companion object { const val FILE = "widget_dadi" }
+    private fun sp(ctx: Context) = ctx.getSharedPreferences(FILE, Context.MODE_PRIVATE)
+
+    private fun idx(ctx: Context, id: Int) =
+        sp(ctx).getInt("dado_$id", Prefs.dieIndex(ctx)).coerceIn(0, DiceSet.sides.lastIndex)
+    private fun sides(ctx: Context, id: Int) = DiceSet.sides[idx(ctx, id)]
+
+    // senza id (non usate): il dado dell'app
+    override fun idle(ctx: Context) = DiceArt.idle(DiceSet.sides[Prefs.dieIndex(ctx).coerceIn(0, DiceSet.sides.lastIndex)])
+    override fun steps(ctx: Context) = emptyList<Step>()
+
+    /** A riposo mostra l'ultimo risultato di questo widget, se c'è; altrimenti il dado vuoto. */
+    /** Dà un dado ai widget appena messi e lo salva subito, così non cambia più da solo. */
+    private fun assign(ctx: Context, ids: IntArray) {
+        val p = sp(ctx); val n = DiceSet.sides.size
+        ids.filter { !p.contains("dado_$it") }.sorted().forEach { id ->
+            val others = AppWidgetManager.getInstance(ctx).getAppWidgetIds(android.content.ComponentName(ctx, javaClass))
+                .filter { it != id && p.contains("dado_$it") }
+            val d = if (others.isEmpty() || !p.contains("ultimo_messo")) Prefs.dieIndex(ctx).coerceIn(0, n - 1)
+                    else (p.getInt("ultimo_messo", 0) + 1) % n
+            p.edit().putInt("dado_$id", d).putInt("ultimo_messo", d).apply()
+        }
+    }
+
+    override fun onUpdate(ctx: Context, mgr: AppWidgetManager, ids: IntArray) {
+        assign(ctx, ids)
+        super.onUpdate(ctx, mgr, ids)
+    }
+
+    override fun idle(ctx: Context, id: Int): Frame {
+        val s = sides(ctx, id); val last = sp(ctx).getInt("risultato_$id", 0)
+        return if (last in 1..s) Scripts.diceSettle(s, last).last().frame else DiceArt.idle(s)
+    }
+
+    override fun steps(ctx: Context, id: Int): List<Step> {
+        val s = sides(ctx, id); val t = DiceArt.Tumbler(); val r = Rng.die(s)
+        sp(ctx).edit().putInt("dado_$id", idx(ctx, id)).putInt("risultato_$id", r).apply()
+        return List(12) { Step(55, DiceArt.tumble(s, t.next())) } + Scripts.diceSettle(s, r)
     }
 
     override fun decorate(ctx: Context, views: RemoteViews, id: Int) {
@@ -115,10 +153,13 @@ class DiceWidget : MatrixWidget() {
 
     override fun onExtra(ctx: Context, intent: Intent, id: Int): Boolean {
         val n = DiceSet.sides.size
-        Prefs.setDieIndex(ctx, (idx(ctx) + intent.getIntExtra("dir", 1) + n) % n)
-        val mgr = AppWidgetManager.getInstance(ctx)
-        // il dado scelto è uno solo, condiviso con l'app: aggiorna tutti i widget dei dadi
-        mgr.getAppWidgetIds(android.content.ComponentName(ctx, javaClass)).forEach { push(ctx, mgr, it, idle(ctx)) }
+        // cambia solo questo widget; il risultato vecchio non vale per il dado nuovo
+        sp(ctx).edit().putInt("dado_$id", (idx(ctx, id) + intent.getIntExtra("dir", 1) + n) % n).remove("risultato_$id").apply()
+        push(ctx, AppWidgetManager.getInstance(ctx), id, idle(ctx, id))
         return true
+    }
+
+    override fun onDeleted(ctx: Context, ids: IntArray) {
+        val e = sp(ctx).edit(); ids.forEach { e.remove("dado_$it").remove("risultato_$it") }; e.apply()
     }
 }

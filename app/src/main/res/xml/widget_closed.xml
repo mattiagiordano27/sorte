@@ -9,4 +9,4 @@
     android:updatePeriodMillis="0"
     android:initialLayout="@layout/widget_matrix"
     android:previewImage="@drawable/preview_closed"
-    android:description="@string/toy_closed_summary" />
+    android:description="@string/widget_closed_summary" />

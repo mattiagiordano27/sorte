@@ -9,4 +9,4 @@
     android:updatePeriodMillis="0"
     android:initialLayout="@layout/widget_matrix"
     android:previewImage="@drawable/preview_dice"
-    android:description="@string/toy_dice_summary" />
+    android:description="@string/widget_dice_summary" />

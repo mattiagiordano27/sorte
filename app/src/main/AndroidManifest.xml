@@ -94,7 +94,6 @@
             <meta-data android:name="com.nothing.glyph.toy.aod_support" android:value="1" />
         </service>
 
-
         <service
             android:name=".toys.DiceToy"
             android:exported="true"
@@ -120,6 +119,11 @@
         <receiver android:name=".widget.DiceWidget" android:exported="true" android:label="@string/toy_dice_name">
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_dice" />
+        </receiver>
+
+        <receiver android:name=".widget.DiceSetWidget" android:exported="true" android:label="@string/dice_set_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_dice_set" />
         </receiver>
     </application>
 </manifest>

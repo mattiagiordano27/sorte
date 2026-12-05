@@ -11,7 +11,12 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 // oracolo e dadi: crittografica, nessuno schema prevedibile
 const Rng = {
   double() { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; },
-  int(n) { return Math.floor(this.double() * n); },
+  // intero da 0 a n-1 senza nessuno sbilanciamento: scarta i pochi valori «in eccesso» e ripesca
+  int(n) {
+    const lim = 4294967296 - (4294967296 % n), a = new Uint32Array(1);
+    do crypto.getRandomValues(a); while (a[0] >= lim);
+    return a[0] % n;
+  },
   die(sides) { return this.int(sides) + 1; },
   bool() { return this.double() < 0.5; },
 };

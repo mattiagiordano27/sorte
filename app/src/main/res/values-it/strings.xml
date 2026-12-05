@@ -9,4 +9,9 @@
     <string name="toy_dice_name">Dadi</string>
     <string name="toy_dice_summary">Scuoti a faccia in giù per lanciare</string>
     <string name="toy_pro_summary">Scuoti a faccia in giù per usarlo</string>
+    <string name="dice_set_name">Set di dadi</string>
+    <string name="dice_set_summary">d4 d6 d8 d10 d12 d20: tocca un dado per lanciarlo</string>
+    <string name="widget_closed_summary">Fai una domanda sì/no, poi tocca</string>
+    <string name="widget_open_summary">Tocca per un simbolo da interpretare</string>
+    <string name="widget_dice_summary">Tocca per lanciare; tocca i bordi per cambiare dado</string>
 </resources>

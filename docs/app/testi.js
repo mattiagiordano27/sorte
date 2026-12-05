@@ -1,6 +1,6 @@
 // generato da testi_da_app.py: non modificare a mano
 const TESTI = {
- "version": "0.27.1",
+ "version": "0.27.2",
  "manual": {
   "it": [
    [
@@ -188,6 +188,14 @@ const TESTI = {
    [
     "Para",
     "Il risultato massimo accende il contorno; l'1 lascia la sagoma vuota."
+   ],
+   [
+    "Para",
+    "Se per un gioco ti servono più dadi, sulla schermata Home puoi mettere più widget dei dadi: ogni widget nuovo prende il dado successivo (d4, d6, d8…), così ti fai subito un set. Ognuno ricorda il suo dado e il suo ultimo risultato; con i bordi puoi cambiarlo, anche per avere più dadi dello stesso tipo."
+   ],
+   [
+    "Para",
+    "C'è anche il Set di dadi: un solo widget con d4, d6, d8, d10, d12 e d20, grandi come il widget singolo. Tocca un dado per lanciarlo; ognuno ricorda il suo ultimo risultato."
    ],
    [
     "Chapter",
@@ -407,6 +415,14 @@ const TESTI = {
    [
     "Para",
     "The highest roll lights up its edge; a 1 leaves the shape hollow."
+   ],
+   [
+    "Para",
+    "If a game needs several dice, put more than one dice widget on your home screen: each new widget takes the next die (d4, d6, d8…), so you build a set right away. Each one remembers its own die and its last roll; use the edges to change it, even to have several dice of the same kind."
+   ],
+   [
+    "Para",
+    "There's also the Dice set: one widget with a d4, d6, d8, d10, d12 and d20, each as big as the single widget. Tap a die to roll it; each one remembers its last roll."
    ],
    [
     "Chapter",

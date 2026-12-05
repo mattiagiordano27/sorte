@@ -137,6 +137,11 @@ object Manual {
         Block.Chapter("IV", "I dadi"),
         Block.Para("Dei dadi d4, d6, d8, d10, d12, d20 e d100."),
         Block.Para("Il risultato massimo accende il contorno; l'1 lascia la sagoma vuota."),
+        Block.Para("Se per un gioco ti servono più dadi, sulla schermata Home puoi mettere più widget dei dadi: ogni " +
+            "widget nuovo prende il dado successivo (d4, d6, d8…), così ti fai subito un set. Ognuno ricorda il suo dado " +
+            "e il suo ultimo risultato; con i bordi puoi cambiarlo, anche per avere più dadi dello stesso tipo."),
+        Block.Para("C'è anche il Set di dadi: un solo widget con d4, d6, d8, d10, d12 e d20, grandi come il widget " +
+            "singolo. Tocca un dado per lanciarlo; ognuno ricorda il suo ultimo risultato."),
 
         Block.Chapter("V", "Un esempio di gioco"),
         Block.Para("Sei una cartografa che attraversa la Prateria Lilla per tracciarne i confini, che cambiano ogni martedì."),
@@ -219,6 +224,11 @@ object Manual {
         Block.Chapter("IV", "The dice"),
         Block.Para("Dice: d4, d6, d8, d10, d12, d20 and d100."),
         Block.Para("The highest roll lights up its edge; a 1 leaves the shape hollow."),
+        Block.Para("If a game needs several dice, put more than one dice widget on your home screen: each new widget " +
+            "takes the next die (d4, d6, d8…), so you build a set right away. Each one remembers its own die and its " +
+            "last roll; use the edges to change it, even to have several dice of the same kind."),
+        Block.Para("There's also the Dice set: one widget with a d4, d6, d8, d10, d12 and d20, each as big as the " +
+            "single widget. Tap a die to roll it; each one remembers its last roll."),
 
         Block.Chapter("V", "An example of play"),
         Block.Para("You're a cartographer crossing the Lilac Prairie to map its borders, which shift every Tuesday."),
